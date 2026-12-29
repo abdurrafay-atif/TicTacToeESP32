@@ -2,8 +2,8 @@
 #include "joystick.h"
 #include "max7219.h"
 
-#define START_BUTTON    33
-#define DIFFI_BUTTON    25
+#define START_BUTTON    19
+#define DIFFI_BUTTON    21
 
 // function used when waiting for the player
 // function exits when the player selects their move
@@ -13,11 +13,12 @@ void wait_for_player(game_t *game, adc_oneshot_unit_handle_t adc_handle)
     {
         position_t pos;
         get_joystick_reading(adc_handle, &pos);
-        if(!gpio_get_level(SW_PIN))
+        if(!gpio_get_level(SW_PIN) && game->board[pos.hpos][pos.vpos] == ' ')
         {
             game->position = pos;
             break;
         }
+        vTaskDelay(1000 / portTICK_PERIOD_MS);
     }
 }
 
@@ -27,11 +28,14 @@ void wait_for_player(game_t *game, adc_oneshot_unit_handle_t adc_handle)
 // winner is determined with every turn (if a winner found function exit)
 winner_t play_game(game_t *game, adc_oneshot_unit_handle_t adc_handle)
 {
+    ESP_LOGI("ALERT", "THE GAME HAS STARTED!");
     winner_t winner;
     while(1)
     {
         // player move
+        game->curr_player = 'X';
         wait_for_player(game, adc_handle);
+        ESP_LOGI("ALERT", "THE PLAYER HAS MADE THEIR MOVE!");
         make_move(game);
         update_grid(game);
         display_grid();
@@ -41,7 +45,9 @@ winner_t play_game(game_t *game, adc_oneshot_unit_handle_t adc_handle)
             return winner;
         }
         // computer move
+        game->curr_player = 'O';
         make_move(game);
+        ESP_LOGI("ALERT", "THE COMPUTER HAS MADE ITS MOVE!");
         vTaskDelay(3000 / portTICK_PERIOD_MS);    // forced delay
         update_grid(game);
         display_grid();
@@ -52,6 +58,7 @@ winner_t play_game(game_t *game, adc_oneshot_unit_handle_t adc_handle)
         }
         vTaskDelay(3000 / portTICK_PERIOD_MS);
     }
+    game_init(game);
 }
 
 // initializes hardware
@@ -70,15 +77,15 @@ void app_main(void)
     joystick_setup(&adc_handle);
     init_spi();
     init_max7219();
+    clear_grid();
+    display_grid();
     while(1)
     {
         if(gpio_get_level(START_BUTTON))
         {
-            game_init(&game);
             clear_grid();
             display_grid();
-            vTaskDelay(1000 / portTICK_PERIOD_MS);
-            winner_t winner = X_WINS; // play_game(&game, adc_handle);
+            winner_t winner = play_game(&game, adc_handle);
             switch(winner)
             {
                 case X_WINS: 
@@ -112,7 +119,6 @@ void app_main(void)
                 default:
                     ESP_LOGE("ERROR", "INVALID DIFFICULTY");
             }
-            vTaskDelay(1000 / portTICK_PERIOD_MS);
         }
         vTaskDelay(1000 / portTICK_PERIOD_MS);
     }

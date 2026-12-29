@@ -5,12 +5,15 @@
 #include <stdbool.h>
 #include <stdio.h>
 
-#define BOARD_SIZE      3
+#define BOARD_SIZE              3
 
-#define INVALID_POS     0
-#define VALID_POS       1
+#define INVALID_POS             0
+#define VALID_POS               1
 
-#define MIN_HEURISTIC   -9  // may not be min but definitely cannot attain lower than this
+#define MIN_HEURISTIC_FILLED   -10
+#define MIN_HEURISTIC_X_WIN    -9  // may not be min but definitely cannot attain lower than this
+#define MAX_HEURISTIC           9  
+#define MAX_HEURISTIC_O_WIN     10
 
 typedef enum
 {
@@ -54,7 +57,7 @@ uint8_t calc_winning_diag(uint8_t board[BOARD_SIZE][BOARD_SIZE], uint8_t player,
 winner_t determine_winner(game_t *game);
 
 uint8_t calc_winning_moves(uint8_t board[BOARD_SIZE][BOARD_SIZE], uint8_t player);      
-int8_t calc_heuristic(uint8_t num_wins_x, uint8_t num_wins_o, difficulty_t difficulty);
+int8_t calc_heuristic(game_t *game);
 position_t get_best_move(game_t *game);  
 void computer_move(game_t *game);
 

@@ -5,13 +5,7 @@
 //// INITIALIZATION ////
 ///////////////////////
 
-// name: game_init
-// @param game: game struct to initialize
-// @function: 
-// ** initialize board to empty
-// ** default position to (0, 0)
-// ** default difficulty to MEDIUM
-// ** X always starts the game
+// initializes board to empty & sets initial conditions for game_t
 void game_init(game_t *game)
 {
     // board init
@@ -33,58 +27,42 @@ void game_init(game_t *game)
 ////     PLAYER     ////
 ///////////////////////
 
-// name: make_move
-// @param game: game struct to update based on current position & current player
-// @function
-// ** validates the player's selected position, returns an error code if invalid
-// ** updates the board with the specified player's token on the specified position
-// ** updates the current player to be the other player
-// @return: status code for whether the player's move was successful or not
-// ** INVALID_POS: the player picked a spot which was either out-of-bounds or already selected
-// ** VALID_POS: position was valid and move was made
-uint8_t make_move(game_t *game)
+// determines the next position
+// if player it is whatever they selected
+// if computer it is based on result of get_best_move()
+// sets position & board (player switch occurs in callee function)
+void make_move(game_t *game)
 {
-    // error handling
     position_t pos = game->curr_player == 'X' ? game->position : get_best_move(game);
-    uint8_t hpos = pos.hpos;
-    uint8_t vpos = pos.vpos;
-    if(game->board[hpos][vpos] != ' ')
-    {
-        return INVALID_POS;   // error code
-    }
-    // update
-    game->board[hpos][vpos] = game->curr_player;
-    game->curr_player = game->curr_player == 'X' ? 'O' : 'X';
-    return VALID_POS;
+    game->position = pos;
+    game->board[pos.hpos][pos.vpos] = game->curr_player;
 }
 
 /////////////////////////
 ////     WINNER     ////
 ///////////////////////
 
-// name: calc_winning_rows
-// @param board: the board to check
-// @param player: the current player 
-// @param count_empty: indicates if empty spots should be allowed
-// @function
-// ** determines how many rows allow for a win for the given player
-// ** if count_empty = false we only look for actual wins
-// ** if count_empty = true we look at rows where the player could win in the future 
-// @return: the # of winning rows
+// calculates the # of winning row selections for the specified player
+// count_empty = true when calculating for heuristic function (to calculate OWLS)
 uint8_t calc_winning_rows(uint8_t board[BOARD_SIZE][BOARD_SIZE], uint8_t player, bool count_empty)
 {
     uint8_t num_winning = 0;
     for(uint8_t row = 0; row < BOARD_SIZE; row++)
     {
+        bool contains_player = false;
         bool is_winning_row = true;
         for(uint8_t col = 0; col < BOARD_SIZE; col++)
         {
-            if(board[row][col] != player && (!count_empty || board[row][col != ' ']))
+            if(board[row][col] == player)
+            {
+                contains_player = true;
+            }
+            if(board[row][col] != player && (!count_empty || board[row][col] != ' '))
             {
                 is_winning_row = false;
             }
         }
-        if(is_winning_row)
+        if(is_winning_row && contains_player)
         {
             num_winning++;
         }
@@ -92,29 +70,27 @@ uint8_t calc_winning_rows(uint8_t board[BOARD_SIZE][BOARD_SIZE], uint8_t player,
     return num_winning;
 }
 
-// name: calc_winning_cols
-// @param board: the board to check
-// @param player: the current player 
-// @param count_empty: indicates if empty spots should be allowed
-// @function
-// ** determines how many columns allow for a win for the given player
-// ** if count_empty = false we only look for actual wins
-// ** if count_empty = true we look at columns where the player could win in the future 
-// @return: the # of winning columns
+// calculates the # of winning column selections for the specified player
+// count_empty = true when calculating for heuristic function (to calculate OWLS)
 uint8_t calc_winning_cols(uint8_t board[BOARD_SIZE][BOARD_SIZE], uint8_t player, bool count_empty)
 {
     uint8_t num_winning = 0;
     for(uint8_t col = 0; col < BOARD_SIZE; col++)
     {
+        bool contains_player = false;
         bool is_winning = true;
         for(uint8_t row = 0; row < BOARD_SIZE; row++)
         {
-            if(board[row][col] != player && (!count_empty || board[row][col != ' ']))
+            if(board[row][col] == player)
+            {
+                contains_player = true;
+            }
+            if(board[row][col] != player && (!count_empty || board[row][col] != ' '))
             {
                 is_winning = false;
             }
         }
-        if(is_winning)
+        if(is_winning && contains_player)
         {
             num_winning++;
         }
@@ -122,22 +98,24 @@ uint8_t calc_winning_cols(uint8_t board[BOARD_SIZE][BOARD_SIZE], uint8_t player,
     return num_winning;
 }
 
-// name: calc_winning_diag
-// @param board: the board to check
-// @param player: the current player 
-// @param count_empty: indicates if empty spots should be allowed
-// @function
-// ** determines how many diagonals allow for a win for the given player
-// ** if count_empty = false we only look for actual wins
-// ** if count_empty = true we look at diagonals where the player could win in the future 
-// @return: the # of winning diagonals (note max here is 2)
-// @note: only two possible diagonal win no matter the board size
+// calculates the # of winning diagonal selections for the specified player
+// count_empty = true when calculating for heuristic function (to calculate OWLS)
 uint8_t calc_winning_diag(uint8_t board[BOARD_SIZE][BOARD_SIZE], uint8_t player, bool count_empty)
 {
     uint8_t left_diag_wins = 1;
     uint8_t right_diag_wins = 1;
+    bool contains_player_left = false;
+    bool contains_player_right = false;
     for(uint8_t index = 0; index < BOARD_SIZE; index++)
     {
+        if(board[index][index] == player)
+        {
+            contains_player_left = true;
+        }
+        if(board[index][BOARD_SIZE - index - 1] == player)
+        {
+            contains_player_right = true;
+        }
         if(board[index][index] != player && (!count_empty || board[index][index] != ' '))
         {
             left_diag_wins = 0;
@@ -148,21 +126,19 @@ uint8_t calc_winning_diag(uint8_t board[BOARD_SIZE][BOARD_SIZE], uint8_t player,
             right_diag_wins = 0;
         }
     }
-    return left_diag_wins + right_diag_wins;
+    return (contains_player_left ? left_diag_wins : 0) + (contains_player_right ? right_diag_wins : 0);
 }
 
-// name: determine_winner
-// @param game: struct whose game board will be checked for winning status
-// @function: checks that the current player has won (either via row, col, or diagonal)
-// ** if not a winner, return NULL
+// calculates the winner by checking if the current player has a winning move
+// indicates draw if user nor computer can win no matter what
 winner_t determine_winner(game_t *game)
 {
-    // if neither player can win with remaining moves end the game
-    int num_player_wins = 
+    // if neither player can win with remaining moves end the game, declare draw
+    uint8_t num_player_wins = 
         calc_winning_rows(game->board, 'X', true) + 
         calc_winning_cols(game->board, 'X', true) + 
         calc_winning_diag(game->board, 'X', true);
-    int num_computer_wins =
+    uint8_t num_computer_wins =
         calc_winning_rows(game->board, 'O', true) + 
         calc_winning_cols(game->board, 'O', true) + 
         calc_winning_diag(game->board, 'O', true);
@@ -171,9 +147,9 @@ winner_t determine_winner(game_t *game)
         return DRAW;
     }
     // if no win for current player there is no winner
-    if(calc_winning_rows(game->board, game->curr_player, true) + 
-    calc_winning_cols(game->board, game->curr_player, true) + 
-    calc_winning_diag(game->board, game->curr_player, true) == 0)
+    if(calc_winning_rows(game->board, game->curr_player, false) + 
+    calc_winning_cols(game->board, game->curr_player, false) + 
+    calc_winning_diag(game->board, game->curr_player, false) == 0)
     {
         return NO_WINNER;
     }
@@ -191,11 +167,8 @@ winner_t determine_winner(game_t *game)
 /////        AI       /////
 ///////////////////////////
 
-// name: calc_winning_moves
-// @param board: board used to determine winning moves
-// @param player: player whose winning status is being determined
-// @function: determines if the specified player can win in any row / col / diagonal
-// @return: the # of winning moves
+// calculates all OWLS (lines which contain the player's token & not the other player's token)
+// does it for the specified player (by calling funcs for each type of win)
 uint8_t calc_winning_moves(uint8_t board[BOARD_SIZE][BOARD_SIZE], uint8_t player)
 {
     return calc_winning_rows(board, player, true) + 
@@ -203,41 +176,32 @@ uint8_t calc_winning_moves(uint8_t board[BOARD_SIZE][BOARD_SIZE], uint8_t player
     calc_winning_diag(board, player, true);
 }
 
-// name: calc_heuristic
-// @param num_wins x: the number of possible wins x has
-// @param num_wins_o: the number of possible wins o has
-// @param difficulty: the difficulty set by the user
-// @function: determines a heuristic value which changes on difficulty
-// ** EASY: f(x, o) = o - x => Favors Player
-// ** MEDIUM: f(x, o) = 0   => Random
-// ** HARD: f(x, o) = x - o => Favors Computer
-int8_t calc_heuristic(uint8_t num_wins_x, uint8_t num_wins_o, difficulty_t difficulty)
+// calculates heuristic value based on difficulty
+// first calculates OWLS for both players
+// on EASY it favors the user
+// on MEDIUM it is random
+// on HARD it favors computer, and computer prevents moves which may allow user to win
+int8_t calc_heuristic(game_t *game)
 {
-    switch(difficulty)
+    uint8_t num_wins_x = calc_winning_moves(game->board, 'X');
+    uint8_t num_wins_o = calc_winning_moves(game->board, 'O');
+    switch(game->difficulty)
     {
-        case EASY: return num_wins_o - num_wins_x;
+        case EASY: return num_wins_x - num_wins_o;
         case MEDIUM: return 0;
-        case HARD: return num_wins_x - num_wins_o;
+        case HARD: return determine_winner(game) == X_WINS ? MIN_HEURISTIC_X_WIN : num_wins_o - num_wins_x;
     }
     return 0;
 }
 
-// name: get_best_move
-// @param game: struct for the game whose board will be used to determine the best move for computer
-// @function: determines the best position to place for computer 
-// ** uses Minimax Algorithm
-// ** place O at any empty spot, then place an X in any subsequent empty spot
-// ** Determine the Heuristic for all choices, determine the max of all choices
-// ** Then determine the max of all choices 
-// ** Hold an array for the heuristic of all choices
-// ** Form a new array with only the heuristics which correspond with the maximum
-// ** Randomly select any position which maximizes the result
-// note: if a position is filled, its heuristic is -INF (so it won't get picked)
+// uses minimax algorithm to determine best move for computer
+// does a 2-level deep search
+// extracts all best moves, and randomly picks from them
 position_t get_best_move(game_t *game)
 {
     // array for heuristics
     int8_t heuristics[BOARD_SIZE][BOARD_SIZE];
-    int8_t global_max_heuristic = MIN_HEURISTIC;
+    int8_t max_heuristic = MIN_HEURISTIC_FILLED;
     // do a 2-level dive into the game to determine the best possible move for the computer
     // this is of course dependent on the difficulty (so if EASY computer tries to make user win)
     for(uint8_t row = 0; row < BOARD_SIZE; row++)
@@ -246,40 +210,46 @@ position_t get_best_move(game_t *game)
         {
             if(game->board[row][col] != ' ')
             {
-                heuristics[row][col] = MIN_HEURISTIC;
+                heuristics[row][col] = MIN_HEURISTIC_FILLED;
             }
             else
             {
                 game->board[row][col] = 'O';
-                int8_t max_heuristic = 0;
+                // ensure computer picks winning move if not on EASY mode
+                if(determine_winner(game) == O_WINS && game->difficulty != EASY)
+                {
+                    heuristics[row][col] = MAX_HEURISTIC_O_WIN;
+                }
+                int8_t min_heuristic = MAX_HEURISTIC;
+                game->curr_player = 'X';
                 for(uint8_t row2 = 0; row2 < BOARD_SIZE; row2++)
                 {
                     for(uint8_t col2 = 0; col2 < BOARD_SIZE; col2++)
                     {
-                        if(game->board[row][col] == ' ')
+                        if(game->board[row2][col2] == ' ')
                         {
-                            game->board[row][col] = 'X';
-                            uint8_t num_winning_x = calc_winning_moves(game->board, 'X');
-                            uint8_t num_winning_o = calc_winning_moves(game->board, 'O');
-                            int8_t next_heuristic = calc_heuristic(num_winning_x, num_winning_o, game->difficulty);
-                            max_heuristic = next_heuristic > max_heuristic ? next_heuristic : max_heuristic;
-                            game->board[row][col] = ' ';
+                            game->board[row2][col2] = 'X';
+                            int8_t next_heuristic = calc_heuristic(game);
+                            min_heuristic = next_heuristic < min_heuristic ? next_heuristic : min_heuristic;
+                            game->board[row2][col2] = ' ';
                         }
                     }
                 }
-                heuristics[row][col] = max_heuristic;
-                global_max_heuristic = max_heuristic > global_max_heuristic ? max_heuristic : global_max_heuristic;
+                game->curr_player = 'O';
+                heuristics[row][col] = min_heuristic;
+                max_heuristic = min_heuristic > max_heuristic ? min_heuristic : max_heuristic;
                 game->board[row][col] = ' ';
+                printf("CHOSEN: %d\n", heuristics[row][col]);
             }
         }
     }
     // determine how many row-col elements have maximum heuristic
-    int num_max = 0;
+    uint8_t num_max = 0;
     for(uint8_t row = 0; row < BOARD_SIZE; row++)
     {
         for(uint8_t col = 0; col < BOARD_SIZE; col++)
         {
-            if(heuristics[row][col] == global_max_heuristic)
+            if(heuristics[row][col] == max_heuristic)
             {
                 num_max++;
             }
@@ -292,7 +262,7 @@ position_t get_best_move(game_t *game)
     {
         for(uint8_t col = 0; col < BOARD_SIZE; col++)
         {
-            if(heuristics[row][col] == global_max_heuristic)
+            if(heuristics[row][col] == max_heuristic)
             {
                 max_selections[pos].hpos = row;
                 max_selections[pos].vpos = col;
@@ -301,5 +271,5 @@ position_t get_best_move(game_t *game)
         }
     }
     // obtain a random position
-    return max_selections[(uint8_t) (esp_random() % num_max)];
+    return max_selections[((uint8_t) esp_random()) % num_max];
 }

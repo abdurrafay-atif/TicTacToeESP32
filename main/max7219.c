@@ -2,7 +2,6 @@
 
 #include "driver/spi_master.h"
 
-
 uint8_t grid[NUM_LEDS + 1] = {0};
 static spi_device_handle_t dot_matrix = NULL;
 
@@ -62,7 +61,7 @@ void send_data(uint8_t addr, uint8_t data)
 
 void display_grid() 
 {
-    for(uint8_t i = 1; i < NUM_LEDS; i++)
+    for(uint8_t i = 1; i < NUM_LEDS + 1; i++)
     {
         send_data(i, grid[i - 1]);
     }

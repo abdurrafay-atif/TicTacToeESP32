@@ -1,0 +1,281 @@
+Command: C:\Espressif\tools\python\v6.1.1\venv\Scripts\python.exe C:\esp\v6.1.1\esp-idf\tools/idf_monitor.py -p COM3 -b 115200 --toolchain-prefix xtensa-esp32-elf- --target esp32 --revision 0 C:\Users\abdur\Downloads\ESP32\TicTacToeESP32\build\TicTacToeESP32.elf C:\Users\abdur\Downloads\ESP32\TicTacToeESP32\build\bootloader\bootloader.elf -m 'C:\Espressif\tools\python\v6.1.1\venv\Scripts\python.exe' 'C:\esp\v6.1.1\esp-idf\tools\idf.py' --force-color
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6100
+load:0x40078000,len:15776
+ho 0 tail 12 room 4
+load:0x40080400,len:3944
+entry 0x4008063c
+[0;32mI (29) boot: ESP-IDF v6.1.1 2nd stage bootloader[0m
+[0;32mI (29) boot: compile time Dec 28 2026 09:18:31[0m
+[0;32mI (30) boot: chip revision: v3.1[0m
+[0;32mI (30) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (34) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (38) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (41) boot: Partition Table:[0m
+[0;32mI (44) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (50) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (57) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (63) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (70) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=0af1ch ( 44828) map[0m
+[0;32mI (93) esp_image: segment 1: paddr=0001af44 vaddr=3ffb0000 size=02d60h ( 11616) load[0m
+[0;32mI (98) esp_image: segment 2: paddr=0001dcac vaddr=40080000 size=0236ch (  9068) load[0m
+[0;32mI (102) esp_image: segment 3: paddr=00020020 vaddr=400d0020 size=11520h ( 70944) map[0m
+[0;32mI (130) esp_image: segment 4: paddr=00031548 vaddr=4008236c size=0b424h ( 46116) load[0m
+[0;32mI (149) esp_image: segment 5: paddr=0003c974 vaddr=50000000 size=00028h (    40) load[0m
+[0;32mI (156) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (163) cpu_start: Multicore app[0m
+[0;32mI (171) cpu_start: GPIO 3 and 1 are used as console UART I/O pins[0m
+[0;32mI (171) cpu_start: Pro cpu start user code[0m
+[0;32mI (171) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (173) app_init: Application information:[0m
+[0;32mI (177) app_init: Project name:     TicTacToeESP32[0m
+[0;32mI (181) app_init: App version:      61784fa-dirty[0m
+[0;32mI (186) app_init: Compile time:     Dec 28 2026 18:22:39[0m
+[0;32mI (191) app_init: ELF file SHA256:  1f6c4cda5...[0m
+[0;32mI (195) app_init: ESP-IDF:          v6.1.1[0m
+[0;32mI (199) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (203) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (207) efuse_init: Chip rev:         v3.1[0m
+[0;32mI (211) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (217) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (222) heap_init: At 3FFB3840 len 0002C7C0 (177 KiB): DRAM[0m
+[0;32mI (227) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (233) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (238) heap_init: At 4008D790 len 00012870 (74 KiB): IRAM[0m
+[0;32mI (245) spi_flash: detected chip: generic[0m
+[0;32mI (247) spi_flash: flash io: dio[0m
+[0;33mW (250) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;32mI (263) main_task: Started on CPU0[0m
+I (263) main_task: Calling app_main()
+[0;33mW (70273) DEBUG: THE GAME HAS STARTED[0m
+[0;33mW (70273) DEBUG: IT IS THE PLAYER'S TURN![0m
+[0;33mW (70273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (71273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (72273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (73273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (74273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (75273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (76273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (77273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (78273) DEBUG: POSITION: (2, 2)[0m
+[0;33mW (79273) DEBUG: POSITION: (2, 2)[0m
+[0;33mW (80273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (81273) DEBUG: POSITION: (2, 2)[0m
+[0;33mW (82273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (83273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (84273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (85273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (86273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (87273) DEBUG: POSITION: (0, 0)[0m
+[0;33mW (88273) DEBUG: POSITION: (0, 0)[0m
+[0;33mW (89273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (90273) DEBUG: POSITION: (1, 0)[0m
+[0;33mW (91273) DEBUG: POSITION: (1, 0)[0m
+[0;33mW (92273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (93273) DEBUG: POSITION: (0, 0)[0m
+[0;33mW (94273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (95273) DEBUG: POSITION: (0, 2)[0m
+[0;33mW (96273) DEBUG: POSITION: (0, 2)[0m
+[0;33mW (97273) DEBUG: POSITION: (0, 2)[0m
+[0;33mW (98273) DEBUG: POSITION: (0, 2)[0m
+[0;33mW (99273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (100273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (101273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (102273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (105273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (106273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (107273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (108273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (109273) DEBUG: POSITION: (2, 2)[0m
+[0;33mW (110273) DEBUG: POSITION: (2, 2)[0m
+[0;33mW (111273) DEBUG: POSITION: (2, 1)[0m
+[0;33mW (112273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (113273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (114273) DEBUG: POSITION: (2, 1)[0m
+[0;33mW (115273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (117273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (118273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (119273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (120273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (121273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (122273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (123273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (124273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (125273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (126273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (127273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (128273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (129273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (130273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (131273) DEBUG: POSITION: (2, 2)[0m
+[0;33mW (132273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (133273) DEBUG: POSITION: (0, 0)[0m
+[0;33mW (134273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (135273) DEBUG: POSITION: (1, 0)[0m
+[0;33mW (136273) DEBUG: POSITION: (1, 0)[0m
+[0;33mW (137273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (138273) DEBUG: POSITION: (2, 2)[0m
+[0;33mW (139273) DEBUG: POSITION: (1, 0)[0m
+[0;33mW (140273) DEBUG: POSITION: (0, 2)[0m
+[0;33mW (141273) DEBUG: POSITION: (0, 2)[0m
+[0;33mW (142273) DEBUG: POSITION: (0, 0)[0m
+[0;33mW (143273) DEBUG: POSITION: (0, 0)[0m
+[0;33mW (144273) DEBUG: POSITION: (0, 0)[0m
+[0;33mW (145273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (146273) DEBUG: POSITION: (1, 0)[0m
+[0;33mW (147273) DEBUG: POSITION: (1, 0)[0m
+[0;33mW (148273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (149273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (150273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (151273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (152273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (153273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (154273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (157273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (158273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (159273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (160273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (161273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (162273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (163273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (164273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (165273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (166273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (167273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (168273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (170273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (171273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (172273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (173273) DEBUG: POSITION: (0, 2)[0m
+[0;33mW (174273) DEBUG: POSITION: (0, 2)[0m
+[0;33mW (175273) DEBUG: POSITION: (0, 2)[0m
+[0;33mW (176273) DEBUG: POSITION: (0, 2)[0m
+[0;33mW (177273) DEBUG: POSITION: (0, 2)[0m
+[0;33mW (178273) DEBUG: POSITION: (0, 2)[0m
+[0;33mW (179273) DEBUG: POSITION: (0, 2)[0m
+[0;33mW (180273) DEBUG: POSITION: (0, 2)[0m
+[0;33mW (181273) DEBUG: POSITION: (0, 2)[0m
+[0;33mW (182273) DEBUG: POSITION: (0, 2)[0m
+[0;33mW (183273) DEBUG: POSITION: (0, 2)[0m
+[0;33mW (184273) DEBUG: POSITION: (0, 2)[0m
+[0;33mW (185273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (186273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (187273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (188273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (189273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (190273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (192273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (193273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (194273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (195273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (196273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (197273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (198273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (199273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (200273) DEBUG: POSITION: (0, 0)[0m
+[0;33mW (201273) DEBUG: POSITION: (0, 0)[0m
+[0;33mW (202273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (203273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (204273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (205273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (206273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (207273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (208273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (209273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (210273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (211273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (212273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (213273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (214273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (215273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (216273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (217273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (218273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (219273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (220273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (221273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (222273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (223273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (224273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (225273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (226273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (227273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (228273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (229273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (230273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (231273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (232273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (233273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (234273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (235273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (236273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (237273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (238273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (239273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (240273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (241273) DEBUG: POSITION: (1, 0)[0m
+[0;33mW (242273) DEBUG: POSITION: (0, 0)[0m
+[0;33mW (243273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (244273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (245273) DEBUG: POSITION: (0, 0)[0m
+[0;33mW (246273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (247273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (248273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (249273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (250273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (251273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (252273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (253273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (255273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (256273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (257273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (258273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (259273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (260273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (261273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (262273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (263273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (264273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (265273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (266273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (267273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (268273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (269273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (270273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (271273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (272273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (273273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (274273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (275273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (276273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (277273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (278273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (279273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (280273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (281273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (282273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (283273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (284273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (285273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (286273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (287273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (288273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (289273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (290273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (291273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (292273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (293273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (294273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (295273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (296273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (298273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (299273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (301273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (302273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (303273) DEBUG: POSITION: (2, 0)[0m
+[0;33mW (304273) DEBUG: POSITION: (2, 0)[0m

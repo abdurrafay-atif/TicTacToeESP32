@@ -7,11 +7,12 @@
 #include <esp_log.h> 
 #include <driver/gpio.h>
 #include "sdkconfig.h" 
+#include "esp_log.h"
 #include "game.h"
 
 #define VRX_PIN       ADC_CHANNEL_6
 #define VRY_PIN       ADC_CHANNEL_7
-#define SW_PIN        32
+#define SW_PIN        18
 #define ADC_UNIT      ADC_UNIT_1        
 #define ADC_BITWIDTH  ADC_BITWIDTH_12   
 #define ADC_ATTEN     ADC_ATTEN_DB_12  

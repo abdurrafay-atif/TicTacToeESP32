@@ -219,6 +219,7 @@ position_t get_best_move(game_t *game)
                 if(determine_winner(game) == O_WINS && game->difficulty != EASY)
                 {
                     heuristics[row][col] = MAX_HEURISTIC_O_WIN;
+                    continue;
                 }
                 int8_t min_heuristic = MAX_HEURISTIC;
                 game->curr_player = 'X';

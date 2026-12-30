@@ -13,7 +13,3 @@ Pins:
 * Joystick: GPIO 34 for VRX, GPIO 35 for VRY, GPIO 32 for SW
 * Start Button: GPIO 33
 * Difficulty Button: GPIO 25
-
-Still need to do the following:
-* Implement Interrupt Functionality for both push buttons & SW for Joystick
-* Debug the program to ensure the AI works as intended

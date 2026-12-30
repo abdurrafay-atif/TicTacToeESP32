@@ -1,4 +1,4 @@
-"-specs=C:/Users/abdur/Downloads/ESP32/TicTacToeESP32/build/bootloader/specs/picolibc.specs"
+"-specs=/Users/abdurrafayatif/Downloads/Embedded/ESP32/TicTacToeESP32/build/bootloader/specs/picolibc.specs"
 -D__PICOLIBC_ERRNO_FUNCTION=__errno
 -Wno-frame-address
 -mlongcalls

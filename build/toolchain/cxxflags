@@ -3,6 +3,6 @@
 -fno-builtin-memcpy
 -fno-builtin-memset
 -fno-builtin-bzero
-"-specs=C:/Users/abdur/Downloads/ESP32/TicTacToeESP32/build/specs/picolibc.specs"
+"-specs=/Users/abdurrafayatif/Downloads/Embedded/ESP32/TicTacToeESP32/build/specs/picolibc.specs"
 -D__PICOLIBC_ERRNO_FUNCTION=__errno
 -fno-rtti

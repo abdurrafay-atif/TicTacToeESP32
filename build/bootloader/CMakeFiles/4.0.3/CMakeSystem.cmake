@@ -1,9 +1,9 @@
-set(CMAKE_HOST_SYSTEM "Windows-10.0.26300")
-set(CMAKE_HOST_SYSTEM_NAME "Windows")
-set(CMAKE_HOST_SYSTEM_VERSION "10.0.26300")
-set(CMAKE_HOST_SYSTEM_PROCESSOR "AMD64")
+set(CMAKE_HOST_SYSTEM "Darwin-27.3.0")
+set(CMAKE_HOST_SYSTEM_NAME "Darwin")
+set(CMAKE_HOST_SYSTEM_VERSION "27.3.0")
+set(CMAKE_HOST_SYSTEM_PROCESSOR "arm64")
 
-include("C:/Users/abdur/Downloads/ESP32/TicTacToeESP32/build/bootloader/toolchain/toolchain-esp32.cmake")
+include("/Users/abdurrafayatif/Downloads/Embedded/ESP32/TicTacToeESP32/build/bootloader/toolchain/toolchain-esp32.cmake")
 
 set(CMAKE_SYSTEM "Generic")
 set(CMAKE_SYSTEM_NAME "Generic")

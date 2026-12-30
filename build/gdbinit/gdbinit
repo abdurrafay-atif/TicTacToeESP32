@@ -1,2 +1,2 @@
-source C:/Users/abdur/Downloads/ESP32/TicTacToeESP32/build/gdbinit/symbols
-source C:/Users/abdur/Downloads/ESP32/TicTacToeESP32/build/gdbinit/connect
+source /Users/abdurrafayatif/Downloads/Embedded/ESP32/TicTacToeESP32/build/gdbinit/symbols
+source /Users/abdurrafayatif/Downloads/Embedded/ESP32/TicTacToeESP32/build/gdbinit/connect

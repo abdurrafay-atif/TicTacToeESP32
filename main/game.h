@@ -49,7 +49,7 @@ typedef struct
 game_t;
 
 void game_init(game_t *game);        
-uint8_t make_move(game_t *game);            
+void make_move(game_t *game);            
 
 uint8_t calc_winning_rows(uint8_t board[BOARD_SIZE][BOARD_SIZE], uint8_t player, bool count_empty);
 uint8_t calc_winning_cols(uint8_t board[BOARD_SIZE][BOARD_SIZE], uint8_t player, bool count_empty);

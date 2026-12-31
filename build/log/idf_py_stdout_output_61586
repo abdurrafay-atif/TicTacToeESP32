@@ -1,0 +1,19 @@
+Command: ninja all
+[1/9] Performing build step for 'bootloader'
+[1/1] cd /Users/abdurrafayatif/Downloads/Embedded/ESP32/TicTacToeESP32/build/bootloader && /Users/abdurrafayatif/.espressif/tools/python/v6.1.1/venv/bin/python /Users/abdurrafayatif/.espressif/v6.1.1/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x1000 /Users/abdurrafayatif/Downloads/Embedded/ESP32/TicTacToeESP32/build/bootloader/bootloader.bin
+Bootloader binary size 0x6530 bytes. 0xad0 bytes (10%) free.
+[2/9] No install step for 'bootloader'
+[3/9] Completed 'bootloader'
+[4/9] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/game_funcs.c.obj
+[5/9] Linking C static library esp-idf/main/libmain.a
+[6/9] Generating esp-idf/esp_system/ld/sections.ld
+Skipping linker script generation, section names unchanged
+[7/9] Linking CXX executable TicTacToe.elf
+[8/9] Generating binary image from built executable
+esptool v5.7.0
+Creating ESP32 image...
+Merged 3 ELF sections.
+Successfully created ESP32 image.
+Generated /Users/abdurrafayatif/Downloads/Embedded/ESP32/TicTacToeESP32/build/TicTacToe.bin
+[9/9] cd /Users/abdurrafayatif/Downloads/Embedded/ESP32/TicTacToeESP32/build && /Users/abdurrafayatif/.espressif/tools/python/v6.1.1/venv/bin/python /Users/abdurrafayatif/.espressif/v6.1.1/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 partition --type app /Users/abdurrafayatif/Downloads/Embedded/ESP32/TicTacToeESP32/build/partition_table/partition-table.bin /Users/abdurrafayatif/Downloads/Embedded/ESP32/TicTacToeESP32/build/TicTacToe.bin
+TicTacToe.bin binary size 0x2d170 bytes. Smallest app partition is 0x100000 bytes. 0xd2e90 bytes (82%) free.

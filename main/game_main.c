@@ -42,6 +42,7 @@ winner_t play_game(game_t *game, adc_oneshot_unit_handle_t adc_handle)
         winner = determine_winner(game);
         if(winner != NO_WINNER)
         {
+            game_init(game);
             return winner;
         }
         // computer move
@@ -54,11 +55,11 @@ winner_t play_game(game_t *game, adc_oneshot_unit_handle_t adc_handle)
         winner = determine_winner(game);
         if(winner != NO_WINNER)
         {
+            game_init(game);
             return winner;
         }
         vTaskDelay(3000 / portTICK_PERIOD_MS);
     }
-    game_init(game);
 }
 
 // initializes hardware

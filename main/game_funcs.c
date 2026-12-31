@@ -219,6 +219,8 @@ position_t get_best_move(game_t *game)
                 if(determine_winner(game) == O_WINS && game->difficulty != EASY)
                 {
                     heuristics[row][col] = MAX_HEURISTIC_O_WIN;
+                    max_heuristic = MAX_HEURISTIC_O_WIN;
+                    game->board[row][col] = ' ';
                     continue;
                 }
                 int8_t min_heuristic = MAX_HEURISTIC;
@@ -240,7 +242,6 @@ position_t get_best_move(game_t *game)
                 heuristics[row][col] = min_heuristic;
                 max_heuristic = min_heuristic > max_heuristic ? min_heuristic : max_heuristic;
                 game->board[row][col] = ' ';
-                printf("CHOSEN: %d\n", heuristics[row][col]);
             }
         }
     }
